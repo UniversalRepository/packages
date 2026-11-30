@@ -1,6 +1,6 @@
 # Template file for 'umbriel'
 pkgname=umbriel
-version=0.1.0.git20261128
+version=0.1.0.git20261130
 revision=1
 build_style=meson
 hostmakedepends="pkg-config wayland-scanner++"
@@ -12,8 +12,8 @@ short_desc="Independent compositor with scrolling/dwindle/master/floating layout
 maintainer="Yoshi <yoshi@yoshiwalsh.me>"
 license="MIT"
 homepage="https://docs.noctalia.dev/umbriel/"
-distfiles="https://github.com/noctalia-dev/umbriel/archive/360edb827c2dd7348410af86156735b482217143.tar.gz"
-checksum="8a2e48350570bcbc98d2047b317e79029fcf328ce353cb0249133aa2cad65225"
+distfiles="https://github.com/noctalia-dev/umbriel/archive/a5acdbc91027b209d11acdf87d8b7a9d3f09fe46.tar.gz"
+checksum="222da3b83d9fe4c956875ca52553b95c6ddf39da8625326ebe7532f175d9ab9d"
 
 post_install() {
 	vlicense LICENSE
