@@ -1,6 +1,6 @@
 # Template file for 'cressida'
 pkgname=cressida
-version=0.3.0
+version=0.4.0
 revision=1
 build_style=meson
 configure_args="-Dtests=disabled
@@ -16,10 +16,10 @@ depends="ca-certificates noto-fonts-emoji hicolor-icon-theme shared-mime-info
  xdg-utils"
 short_desc="Native Discord client for Wayland"
 maintainer="Haris <plavpxl@proton.me>"
-license="MIT, BSD-2-Clause"
+license="MIT"
 homepage="https://github.com/Ly-sec/Cressida"
-distfiles="${homepage}/archive/v${version}.tar.gz"
-checksum=a029f850f851083a2bfd70b8d9cd442692d2ef3fdfd317afdfa461e4381f669d
+distfiles="${homepage}/releases/download/v${version}/${pkgname}-${version}.tar.xz"
+checksum=320030912cc049de8e0394a04ca2c2d70b0f6d7400963b28e3be3a5c8da609e1
 # unsure if works in CI
 make_check=no
 
@@ -27,7 +27,6 @@ cressida-devel_package() {
 	depends="${sourcepkg}>=${version}_${revision}"
 	short_desc+=" - development files"
 	pkg_install() {
-		# Unversioned shared libraries are needed by the client at runtime.
 		vmove usr/include
 	}
 }
