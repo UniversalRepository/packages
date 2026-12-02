@@ -101,7 +101,8 @@ A new backend needs more than a script that produces a package. It also needs to
 | Package directory | Keep recipes and supporting files under the distro's directory, following its normal packaging layout |
 | `.ci/backends/DISTRO.sh` | Read expected package metadata and compare it with packages already built |
 | `Containerfile` | Add the necessary tools and checks that they are available |
-| `.github/workflows/build.yml` | Add the distro to the existing matrix and configure output paths, signing keys, and repository metadata patterns |
+| `.ci/publish-matrix.py` | Add a `rows` entry with the distro, architecture, output path, signing key secret, metadata patterns, and optional runner |
+| `.github/workflows/build.yml` | Add any distro-specific environment checks or build settings |
 | `.github/workflows/pr.yml` | Add PR package selection, build settings, and temporary signing key generation |
 | `.ci/index.py` | Add support for reading the distro's repository metadata into `packages.json` where needed |
 | `README.md` | Document supported targets, local requirements, signing, and installation |
@@ -112,7 +113,9 @@ The CI selection adapter must define `ci_config()`, `ci_prepare()`, `ci_expected
 
 Use the distro's metadata tools where possible. The selector must notice missing subpackages and changed revisions/releases, and skip unsupported architectures. Avoid changing the shared selector just to accommodate behavior that belongs in an adapter.
 
-Keep the existing matrix-based workflow rather than creating a separate workflow for every distro. Check the distro-specific cases too: adding a matrix entry alone does not add recipe discovery or signing support. CI should prepare the runner and publish results; the backend should remain usable locally without GitHub Actions or SourceForge credentials.
+Keep the existing matrix-based workflow. Define publish targets in `.ci/publish-matrix.py`; entries also enable change detection for the distro's directory and CI adapter. Shared tooling changes and manual runs select all distros. Changes to `.ci/index.py` alone only regenerate the package index.
+
+A matrix entry does not add recipe discovery or signing support. CI should prepare the runner and publish results; the backend should work locally without GitHub Actions or SourceForge credentials.
 
 Use test signing keys while developing. Document any new key format or CI secret required, but leave production credentials to the maintainers. PR builds must continue to use temporary keys and must not publish packages.
 
