@@ -1,0 +1,38 @@
+--- a/tests/image.cpp	2026-04-06 02:14:16.000000000 +0300
++++ b/tests/image.cpp	2026-07-30 15:29:09.110529569 +0300
+@@ -1,5 +1,6 @@
+ #include <algorithm>
+-#include <print>
++#include <fmt/core.h>
++#include <algorithm>
+ #include <format>
+ #include <filesystem>
+ #include <fstream>
+@@ -13,11 +14,11 @@
+     auto image = path.ends_with("svg") ? CImage(path, {512, 512}) : CImage(path);
+ 
+     if (!image.success()) {
+-        std::println("Failed to load {}: {}", path, image.getError());
++        fmt::print("Failed to load {}: {}", path, image.getError());
+         return false;
+     }
+ 
+-    std::println("Loaded {} successfully: Image is {}x{} of type {}", path, image.cairoSurface()->size().x, image.cairoSurface()->size().y, image.getMime());
++    fmt::print("Loaded {} successfully: Image is {}x{} of type {}", path, image.cairoSurface()->size().x, image.cairoSurface()->size().y, image.getMime());
+ 
+     const auto TEST_DIR = std::filesystem::current_path().string() + "/test_output";
+ 
+@@ -36,11 +37,11 @@
+     auto image = CImage(data, format);
+ 
+     if (!image.success()) {
+-        std::println("Failed to load embedded image: {}", image.getError());
++        fmt::print("Failed to load embedded image: {}", image.getError());
+         return false;
+     }
+ 
+-    std::println("Loaded embedded Image successfully: Image is {}x{} of type {}", image.cairoSurface()->size().x, image.cairoSurface()->size().y, image.getMime());
++    fmt::print("Loaded embedded Image successfully: Image is {}x{} of type {}", image.cairoSurface()->size().x, image.cairoSurface()->size().y, image.getMime());
+ 
+     const auto TEST_DIR = std::filesystem::current_path().string() + "/test_output";
+ 

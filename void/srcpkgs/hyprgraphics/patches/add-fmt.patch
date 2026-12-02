@@ -1,0 +1,19 @@
+--- a/CMakeLists.txt	2026-04-06 02:14:16.000000000 +0300
++++ b/CMakeLists.txt	2026-07-30 15:18:36.426220324 +0300
+@@ -51,6 +51,7 @@
+ find_package(OpenGL REQUIRED COMPONENTS ${GLES_VERSION})
+ 
+ find_package(PkgConfig REQUIRED)
++find_package(fmt REQUIRED)
+ pkg_check_modules(
+   deps
+   REQUIRED
+@@ -113,7 +114,7 @@
+ add_custom_target(tests)
+ 
+ add_executable(hyprgraphics_image "tests/image.cpp")
+-target_link_libraries(hyprgraphics_image PRIVATE hyprgraphics PkgConfig::deps)
++target_link_libraries(hyprgraphics_image PRIVATE hyprgraphics PkgConfig::deps fmt::fmt)
+ add_test(
+   NAME "Image"
+   WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tests
