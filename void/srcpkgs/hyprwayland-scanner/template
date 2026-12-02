@@ -1,0 +1,26 @@
+# Template file for 'hyprwayland-scanner'
+pkgname=hyprwayland-scanner
+version=0.4.6
+revision=1
+archs="x86_64"
+build_style=cmake
+configure_args=" --no-warn-unused-cli -DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake pkg-config clang21"
+makedepends="pugixml-devel"
+short_desc="Hyprland's implementation of wayland-scanner in/for C++"
+maintainer="Rain Xelelo <rxelelo@outlook.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprwayland-scanner"
+distfiles="https://github.com/hyprwm/hyprwayland-scanner/archive/refs/tags/v${version}.tar.gz"
+checksum=05f55fd1a20d8ca81b5030980fdb7c87147749230145bdb3745af2741d617f5c
+
+pre_configure() {
+	export CC=clang
+	export CXX=clang++
+
+	configure_args+=" -DCMAKE_C_COMPILER=$CC -DCMAKE_CXX_COMPILER=$CXX -DCMAKE_CXX_STANDARD=23 -DCMAKE_CXX_FLAGS=-stdlib=libstdc++ -DCMAKE_EXE_LINKER_FLAGS=-stdlib=libstdc++ -DCMAKE_SHARED_LINKER_FLAGS=-stdlib=libstdc++"
+}
+
+post_install() {
+	vlicense LICENSE
+}
