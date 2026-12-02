@@ -1,6 +1,6 @@
 pkgname = "xlibre-xf86-input-wacom"
 pkgver = "25.0.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = ["-Dwacom-gobject=disabled", "-Dunittests=disabled"]
 hostmakedepends = ["meson", "pkgconf"]
@@ -30,7 +30,7 @@ def post_install(self):
     self.rm(self.destdir / "usr/lib/systemd", recursive=True)
 
 
-@subpackage("xlibre-xf86-input-wacom-devel")
+@split("devel")
 def _(self):
     self.provides = [self.with_pkgver("xserver-xorg-input-wacom-devel")]
     return self.default_devel()
