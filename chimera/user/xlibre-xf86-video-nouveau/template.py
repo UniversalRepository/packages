@@ -1,5 +1,5 @@
 pkgname = "xlibre-xf86-video-nouveau"
-pkgver = "25.0.0"
+pkgver = "25.0.1"
 pkgrel = 0
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "libtool", "pkgconf", "xlibre-util-macros"]
@@ -16,7 +16,7 @@ pkgdesc = "XLibre nouveau video driver"
 license = "MIT"
 url = "https://github.com/X11Libre/xf86-video-nouveau"
 source = f"{url}/archive/refs/tags/{pkgname}-{pkgver}.tar.gz"
-sha256 = "bc56f320ba6ce4d068351ac259cdb87571a05e03402afad02352bcb62be7b040"
+sha256 = "72fa7b3401d14a77590ca3fcac9cbb0e58cf88b1d5fd676945c41cac9a9b6b2e"
 tool_flags = {"LDFLAGS": ["-Wl,-z,lazy"]}
 hardening = ["!int"]
 
