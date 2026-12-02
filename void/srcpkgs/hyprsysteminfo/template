@@ -1,0 +1,48 @@
+# Template file for 'hyprsysteminfo'
+pkgname=hyprsysteminfo
+version=0.2.0
+revision=2
+archs="x86_64"
+build_style=cmake
+configure_args=" --no-warn-unused-cli -DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="cmake pkg-config clang21"
+makedepends="
+	abseil-cpp-devel
+	aquamarine-devel
+	cairo-devel
+	glaze
+	hyprgraphics
+	hyprlang-devel
+	hyprtoolkit
+	hyprutils-devel
+	iniparser-devel
+	libdrm-devel
+	libglvnd-devel
+	libxkbcommon-devel
+	MesaLib-devel
+	pango-devel
+	pciutils-devel
+	pixman-devel
+	wayland-devel
+	wayland-protocols
+"
+depends="
+	hyprland-qt-support
+"
+short_desc="Tiny qt6/qml application to display information about the running system"
+maintainer="Rain Xelelo <rxelelo@outlook.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprsysteminfo"
+distfiles="https://github.com/hyprwm/hyprsysteminfo/archive/refs/tags/v${version}.tar.gz"
+checksum=4f875e7e986deeda35c05090b59f11f3b5802cac8863dafcc6e8251ea37530b1
+
+pre_configure() {
+	export CC=clang
+	export CXX=clang++
+
+	configure_args+=" -DCMAKE_C_COMPILER=$CC -DCMAKE_CXX_COMPILER=$CXX -DCMAKE_CXX_STANDARD=23 -DCMAKE_CXX_FLAGS=-stdlib=libstdc++ -DCMAKE_EXE_LINKER_FLAGS=-stdlib=libstdc++ -DCMAKE_SHARED_LINKER_FLAGS=-stdlib=libstdc++"
+}
+
+post_install() {
+	vlicense LICENSE
+}
