@@ -1,6 +1,6 @@
 pkgname = "rlottie"
 pkgver = "0.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Ddefault_library=shared",
@@ -22,6 +22,6 @@ def post_install(self):
     self.install_license("COPYING")
 
 
-@subpackage("rlottie-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
