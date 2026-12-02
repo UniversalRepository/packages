@@ -1,6 +1,6 @@
 # Template file for 'freesmlauncher'
 pkgname=freesmlauncher
-version=2.3.1
+version=2.3.2
 revision=1
 build_style=cmake
 configure_args="-DLauncher_BUILD_PLATFORM=Void"
@@ -14,7 +14,7 @@ maintainer="Haris <plavpxl@proton.me>"
 license="GPL-3.0-only"
 homepage="https://freesmlauncher.org/"
 distfiles="https://github.com/FreesmTeam/FreesmLauncher/releases/download/${version}/FreesmLauncher-${version}.tar.gz"
-checksum=6fe070f9d6211b7dedeaeef4309d4014c15e66f8b6573da5652f070cb2c6dd62
+checksum=a0a87486dc839db9c3591bf5f363b397edecf7a8ec8f694b48f3c978c015e1b8
 
 if [ -z "$XBPS_CHECK_PKGS" ]; then
 	configure_args+=" -DBUILD_TESTING=0"
