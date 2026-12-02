@@ -1,0 +1,19 @@
+--- a/CMakeLists.txt	2026-01-05 17:56:10.000000000 +0200
++++ b/CMakeLists.txt	2026-07-09 19:44:17.541636289 +0300
+@@ -37,6 +37,7 @@
+ set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
+ 
+ find_package(PkgConfig REQUIRED)
++find_package(fmt REQUIRED)
+ pkg_check_modules(deps REQUIRED IMPORTED_TARGET hyprutils>=0.7.1)
+ 
+ file(GLOB_RECURSE SRCFILES CONFIGURE_DEPENDS "src/*.cpp" "include/hyprlang.hpp")
+@@ -52,7 +53,7 @@
+              SOVERSION 2
+              PUBLIC_HEADER include/hyprlang.hpp)
+ 
+-target_link_libraries(hyprlang PkgConfig::deps)
++target_link_libraries(hyprlang PkgConfig::deps fmt::fmt)
+ 
+ add_library(hypr::hyprlang ALIAS hyprlang)
+ install(TARGETS hyprlang)
