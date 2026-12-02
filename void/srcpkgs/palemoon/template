@@ -1,8 +1,8 @@
 # Template file for 'palemoon'
 pkgname=palemoon
-version=35.0.2
+version=35.0.3
 revision=1
-_uxp_ver=20261006
+_uxp_ver=20261027
 archs="x86_64* i686"
 
 build_options="gtk2 gtk3"
@@ -10,7 +10,7 @@ build_options_default="gtk3"
 desc_option_gtk2="Build with GTK+2"
 desc_option_gtk3="Build with GTK+3"
 
-hostmakedepends="autoconf213 desktop-file-utils nasm perl pkg-config python3
+hostmakedepends="autoconf213 desktop-file-utils gawk nasm perl pkg-config python3
 	tar unzip which yasm zip"
 makedepends="alsa-lib-devel bzip2-devel dbus-glib-devel fontconfig-devel
 	freetype-devel gtk+-devel gtk+3-devel libX11-devel
@@ -30,8 +30,8 @@ changelog="https://www.palemoon.org/releasenotes.shtml"
 distfiles="https://repo.palemoon.org/MoonchildProductions/Pale-Moon/archive/${version}_Release.tar.gz
  https://repo.palemoon.org/MoonchildProductions/UXP/archive/RB_${_uxp_ver}.tar.gz"
 
-checksum="d913f23d52ac8be2bde043e39da072471c53e852eda24db639ef4f9785436eeb
- 92ca1d15d20ff0d4ead208e0b91b0a83ab31e52517cf8b912d8f565f37bf5b8f"
+checksum="1b1a98bc802129d98e0c5cf78cfcdb8c89d8435d2eb3a17f8513271a989914ab
+ d4f359f15b8e44382eba7c1f03f71a586c34399af3872a606852cc8a5c56c985"
 
 skip_extraction="RB_${_uxp_ver}.tar.gz"
 
