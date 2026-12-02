@@ -1,6 +1,6 @@
 pkgname = "xlibre-xf86-input-evdev"
 pkgver = "25.0.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "libtool", "pkgconf", "xlibre-util-macros"]
 makedepends = [
@@ -23,7 +23,7 @@ def post_install(self):
     self.install_license("COPYING")
 
 
-@subpackage("xlibre-xf86-input-evdev-devel")
+@split("devel")
 def _(self):
     self.provides = [self.with_pkgver("xserver-xorg-input-evdev-devel")]
     return self.default_devel()
