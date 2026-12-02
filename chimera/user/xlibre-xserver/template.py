@@ -1,6 +1,6 @@
 pkgname = "xlibre-xserver"
 pkgver = "25.2.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dxorg=true",
@@ -63,7 +63,7 @@ makedepends = [
 ]
 checkdepends = ["xkeyboard-config"]
 depends = [
-    "so:libEGL.so.1!mesa-egl-libs",
+    "so:libEGL.so.1!libglvnd",
     "xkeyboard-config",
     "xserver-xorg-protocol>=20180227",
     self.with_pkgver("xlibre-xserver-common"),
@@ -105,21 +105,21 @@ def post_install(self):
     self.install_man(self.files_path / "xvfb-run.1")
 
 
-@subpackage("xlibre-xserver-xnest")
+@split("xnest")
 def _(self):
     self.pkgdesc = "XLibre nested X server"
     self.provides = [self.with_pkgver("xserver-xorg-xnest")]
     return ["usr/bin/Xnest", "usr/share/man/man1/Xnest.1"]
 
 
-@subpackage("xlibre-xserver-xephyr")
+@split("xephyr")
 def _(self):
     self.pkgdesc = "XLibre server outputting to an existing X display"
     self.provides = [self.with_pkgver("xserver-xorg-xephyr")]
     return ["usr/bin/Xephyr", "usr/share/man/man1/Xephyr.1"]
 
 
-@subpackage("xlibre-xserver-xvfb")
+@split("xvfb")
 def _(self):
     self.pkgdesc = "XLibre virtual framebuffer X server"
     self.license = "MIT AND BSD-3-Clause AND GPL-2.0-or-later"
@@ -134,14 +134,14 @@ def _(self):
     ]
 
 
-@subpackage("xlibre-xserver-common")
+@split("common")
 def _(self):
     self.subdesc = "common files"
     self.options = ["!autosplit"]
     return ["usr/share/man/man1/Xserver.1"]
 
 
-@subpackage("xlibre-xserver-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "!xserver-xorg-devel",
