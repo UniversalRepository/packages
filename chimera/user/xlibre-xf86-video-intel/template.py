@@ -1,5 +1,5 @@
 pkgname = "xlibre-xf86-video-intel"
-pkgver = "25.0.2"
+pkgver = "25.0.3"
 pkgrel = 0
 archs = ["x86_64"]
 build_style = "gnu_configure"
@@ -33,7 +33,7 @@ pkgdesc = "XLibre intel video driver"
 license = "MIT"
 url = "https://github.com/X11Libre/xf86-video-intel"
 source = f"{url}/archive/refs/tags/{pkgname}-{pkgver}.tar.gz"
-sha256 = "e4513cf871374cc5df4d0ae5dcd2787539c38801295ab5a9b3470cf0dd193a43"
+sha256 = "436303892e1eb72c4e2678510f6af5b0b62d00fbdc6f5be73865212a09cd5480"
 tool_flags = {"LDFLAGS": ["-Wl,-z,lazy"]}
 hardening = ["!int"]
 
