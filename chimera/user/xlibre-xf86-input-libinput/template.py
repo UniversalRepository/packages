@@ -1,6 +1,6 @@
 pkgname = "xlibre-xf86-input-libinput"
 pkgver = "25.0.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = ["meson", "pkgconf"]
 makedepends = ["libinput-devel", "xlibre-xorgproto", "xlibre-xserver-devel"]
@@ -18,7 +18,7 @@ def post_install(self):
     self.install_license("COPYING")
 
 
-@subpackage("xlibre-xf86-input-libinput-devel")
+@split("devel")
 def _(self):
     self.provides = [self.with_pkgver("xserver-xorg-input-libinput-devel")]
     return self.default_devel()
