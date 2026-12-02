@@ -1,5 +1,5 @@
 pkgname = "xlibre-xf86-video-amdgpu"
-pkgver = "25.0.3"
+pkgver = "25.1.2"
 pkgrel = 0
 build_style = "gnu_configure"
 hostmakedepends = ["automake", "libtool", "pkgconf", "xlibre-util-macros"]
@@ -18,7 +18,7 @@ pkgdesc = "XLibre amdgpu video driver"
 license = "MIT"
 url = "https://github.com/X11Libre/xf86-video-amdgpu"
 source = f"{url}/archive/refs/tags/{pkgname}-{pkgver}.tar.gz"
-sha256 = "7aee2340914cf84d2ce4ab86ed7866f7b2876090e7f63fe9f5d05e2fb158e805"
+sha256 = "16feeea266c556cc8cb964aad01a565ebb24e900392245120de504cd0495af46"
 tool_flags = {"LDFLAGS": ["-Wl,-z,lazy"]}
 hardening = ["!int"]
 
