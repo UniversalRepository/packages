@@ -1,0 +1,19 @@
+--- a/src/output/Monitor.cpp	2026-09-12 15:14:35.764522443 +0000
++++ b/src/output/Monitor.cpp	2026-09-12 15:14:35.767112393 +0000
+@@ -61,6 +61,7 @@
+ #include <ranges>
+ #include <vector>
+ #include <algorithm>
++#include <iterator>
+ 
+ using namespace Hyprutils::String;
+ using namespace Hyprutils::Utils;
+@@ -761,7 +762,7 @@
+         std::ranges::sort(sortedModes, sortFunc);
+         if (sortedModes.size() > 3)
+             sortedModes.erase(sortedModes.begin() + 3, sortedModes.end());
+-        requestedModes.insert_range(requestedModes.end(), sortedModes | std::views::reverse);
++        std::ranges::copy(sortedModes | std::views::reverse, std::back_inserter(requestedModes));
+     };
+ 
+     // last fallback is always preferred mode

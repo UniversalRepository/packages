@@ -1,0 +1,36 @@
+diff -u -r a/hyprctl/src/main.cpp b/hyprctl/src/main.cpp
+--- a/hyprctl/src/main.cpp	2026-06-11 20:10:35.000000000 +0300
++++ b/hyprctl/src/main.cpp	2026-07-30 17:44:47.522532703 +0300
+@@ -271,7 +271,7 @@
+     sockaddr_un serverAddress = {0};
+     serverAddress.sun_family  = AF_UNIX;
+ 
+-    std::string socketPath = getRuntimeDir() + "/" + instanceSignature + "/" + filename;
++    std::string socketPath = getRuntimeDir() + "/" + instanceSignature + "/" + std::string(filename);
+ 
+     strncpy(serverAddress.sun_path, socketPath.c_str(), sizeof(serverAddress.sun_path) - 1);
+ 
+diff -u -r a/src/config/shared/parserUtils/ParserUtils.cpp b/src/config/shared/parserUtils/ParserUtils.cpp
+--- a/src/config/shared/parserUtils/ParserUtils.cpp	2026-06-11 20:10:35.000000000 +0300
++++ b/src/config/shared/parserUtils/ParserUtils.cpp	2026-07-30 17:44:47.445480519 +0300
+@@ -14,7 +14,7 @@
+ using namespace Hyprutils::String;
+ 
+ static std::expected<uint64_t, std::string> parseHex(std::string_view value) {
+-    auto res = value.starts_with("0x") ? strToNumber<uint64_t>(value) : strToNumber<uint64_t>(std::string{"0x"} + value);
++    auto res = value.starts_with("0x") ? strToNumber<uint64_t>(value) : strToNumber<uint64_t>(std::string{"0x"} + std::string(value));
+     if (!res)
+         return std::unexpected(std::format("invalid hex \"{}\"", value));
+     return *res;
+diff -u -r a/src/render/Renderer.cpp b/src/render/Renderer.cpp
+--- a/src/render/Renderer.cpp	2026-06-11 20:10:35.000000000 +0300
++++ b/src/render/Renderer.cpp	2026-07-30 17:44:47.400533896 +0300
+@@ -1422,7 +1422,7 @@
+ std::string IHyprRenderer::resolveAssetPath(const std::string& filename) {
+     std::string fullPath;
+     for (auto& e : ASSET_PATHS) {
+-        std::string     p = std::string{e} + "/hypr/" + filename;
++        std::string     p = std::string{e} + "/hypr/" + std::string(filename);
+         std::error_code ec;
+         if (std::filesystem::exists(p, ec)) {
+             fullPath = p;

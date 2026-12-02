@@ -1,0 +1,7 @@
+--- a/src/helpers/cm/ColorManagement.cpp	2026-06-11 20:10:35.000000000 +0300
++++ b/src/helpers/cm/ColorManagement.cpp	2026-07-09 19:32:39.895648710 +0300
+@@ -1,3 +1,4 @@
++#include <numbers>
+ #include "ColorManagement.hpp"
+ #include "../../macros.hpp"
+ #include "../Color.hpp"

@@ -20,3 +20,18 @@ diff --git a/common/shlibs b/common/shlibs
  libshaderc_shared.so.1 shaderc-2018.0_1
  libglslang.so.16 glslang-16.2.0_1
  libglslang-default-resource-limits.so.16 glslang-16.2.0_1
+@@ -4666,7 +4671,13 @@
+ libprom.so prometheus-client-c-0.1.3_1
+ libqlementine.so.1 qlementine-1.2.2_1
+ libdatovka.so.11 libdatovka-0.8.0_1
+-libhyprutils.so.10 hyprutils-0.11.0_1
++libhyprutils.so.13 hyprutils-0.14.2_1
++libhyprlang.so.2 hyprlang-0.6.8_2
++libhyprgraphics.so.4 hyprgraphics-0.5.1_2
++libhyprtoolkit.so.6 hyprtoolkit-0.6.0_1
++libaquamarine.so.14 aquamarine-0.15.0_1
++libhyprcursor.so.0 hyprcursor-0.1.13_2
++libhyprwire.so.3 hyprwire-0.3.1_2
+ libblake3.so.0 libblake3-1.8.2_1
+ libsexp.so.1 sfsexp-1.4.1_1
+ libeot.so.0 libeot-0.01_1
