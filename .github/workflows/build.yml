@@ -33,11 +33,12 @@ jobs:
             repo: builddir/chimera/packages
             key: UREPO_KEY_RSA
             metadata: "Packages.adb APKINDEX.tar.gz"
-          #- distro: alpine
-          #  arch: x86_64
-          #  repo: builddir/alpine/packages
-          #  key: UREPO_KEY_RSA
-          #  metadata: "APKINDEX.tar.gz"
+          - distro: alpine
+            runner: ubuntu-24.04
+            arch: x86_64
+            repo: builddir/alpine/packages
+            key: UREPO_KEY_RSA
+            metadata: "APKINDEX.tar.gz"
     container:
       image: ghcr.io/universalrepository/builder:latest
       options: --privileged --user 0
@@ -90,6 +91,11 @@ jobs:
           rsync -rtL "$SF_USER@frs.sourceforge.net:${SF_BASE%/}/$DISTRO/" "$REPO_DIR/"
           chown -R builder:builder builddir
 
+      - name: Configure build namespaces
+        run: |
+          sysctl -w kernel.apparmor_restrict_unprivileged_unconfined=0
+          sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Find packages to build
         run: |
           set -euo pipefail
@@ -103,9 +109,6 @@ jobs:
           set -eu
           [ -s .list ] || exit 0
 
-          sysctl -w kernel.apparmor_restrict_unprivileged_unconfined=0
-          sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          
           case "$DISTRO" in
             void)
               checkdir=$(mktemp -d)

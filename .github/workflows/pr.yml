@@ -34,6 +34,7 @@ jobs:
             arch: x86_64
             repo: builddir/chimera/packages
           - distro: alpine
+            runner: ubuntu-24.04
             arch: x86_64
             repo: builddir/alpine/packages
     container:
