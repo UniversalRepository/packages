@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner || 'ubuntu-latest' }}
     timeout-minutes: 360
     strategy:
       fail-fast: false
@@ -28,6 +28,7 @@ jobs:
             key: UREPO_GPG_KEY
             metadata: "universalrepository.db* universalrepository.files*"
           - distro: chimera
+            runner: ubuntu-24.04
             arch: x86_64
             repo: builddir/chimera/packages
             key: UREPO_KEY_RSA
