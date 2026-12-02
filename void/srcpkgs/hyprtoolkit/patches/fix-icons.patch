@@ -1,0 +1,22 @@
+--- a/src/system/Icons.cpp        2026-07-09 18:58:59.821953925 +0300
++++ b/src/system/Icons.cpp        2026-07-09 18:54:00.954434740 +0300
+@@ -99,7 +99,7 @@
+             // try to find it
+             auto themeDir = getThemeDir(iconTheme);
+             if (themeDir && !themeDir->empty()) {
+-                g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: Found {} as default fallback", themeDir.value());
++                g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: Found {} as default fallback", themeDir.value().front());
+                 return themeDir;
+             }
+ 
+@@ -214,8 +214,8 @@
+ 
+             auto inheritTheme = getThemeDir(trim(std::string{inheritName}));
+             if (inheritTheme) {
+-                g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: parsing inherited theme {}", *inheritTheme);
+-                parseThemes(*inheritTheme);
++                g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: parsing inherited theme {}", inheritTheme->front());
++                parseThemes({inheritTheme->front()});
+             } else
+                 g_logger->log(HT_LOG_WARNING, "CSystemIconFactory: inherited theme {} not found", std::string{inheritName});
+         }
