@@ -1,5 +1,5 @@
 pkgname = "cressida"
-pkgver = "0.3.0"
+pkgver = "0.4.0"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -55,10 +55,10 @@ pkgdesc = "Native Discord client for Wayland"
 license = "MIT"
 url = "https://github.com/Ly-sec/Cressida"
 source = f"{url}/archive/v{pkgver}.tar.gz"
-sha256 = "a029f850f851083a2bfd70b8d9cd442692d2ef3fdfd317afdfa461e4381f669d"
+sha256 = "8116067670e14a549c35d6e822c0858131b31ccd052b26f2f958290098808d55"
 # may not run in CI
 options = ["!check"]
 
-@subpackage("cressida-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

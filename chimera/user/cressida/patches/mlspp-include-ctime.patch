@@ -1,0 +1,8 @@
+--- a/third_party/mlspp/src/common.cpp
++++ b/third_party/mlspp/src/common.cpp
+@@ -1,4 +1,5 @@
+ #include "mls/common.h"
++#include <ctime>
+ #include <namespace.h>
+ 
+ namespace MLS_NAMESPACE {
