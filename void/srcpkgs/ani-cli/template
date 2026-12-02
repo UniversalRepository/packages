@@ -1,6 +1,6 @@
 # Template file for 'ani-cli'
 pkgname=ani-cli
-version=5.1
+version=5.2
 revision=1
 depends="curl fzf mpv aria2 yt-dlp ffmpeg openssl"
 short_desc="CLI to browse and watch anime"
@@ -8,7 +8,7 @@ maintainer="Haris <plavpxl@proton.me>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/pystardust/ani-cli"
 distfiles="${homepage}/archive/v${version}.tar.gz"
-checksum=f7aa33b547b36ddb7e00ac23216b09ee08212161936d3b9e247bcce95fd2e041
+checksum=af2e3102d661d2eab0606f98f3b30c9e1a63d8e38adcaf5de6d3c0b191c9bd91
 
 do_install() {
 	vbin ani-cli
