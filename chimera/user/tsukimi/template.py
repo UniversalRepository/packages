@@ -1,5 +1,5 @@
 pkgname = "tsukimi"
-pkgver = "26.10.1"
+pkgver = "26.11.1"
 pkgrel = 0
 build_style = "meson"
 configure_args = ["-Dsandboxed-build=true"]
@@ -42,7 +42,7 @@ pkgdesc = "Third-party Jellyfin client"
 license = "GPL-3.0-or-later"
 url = "https://github.com/tsukinaha/tsukimi"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "0f512eba652282366e51a8f928e1d8e7fb45bc833e5651ed5d16c081dda1c12f"
+sha256 = "8ed1ff2c7276ac56f97996a0074ffd66e2704ca11876bd22ef97263f84ee0cda"
 options = ["!cross"]
 
 
