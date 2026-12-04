@@ -1,0 +1,28 @@
+# Template file for 'crush'
+pkgname=crush
+version=0.105.0
+revision=1
+build_style=go
+build_helper=qemu
+go_import_path=github.com/charmbracelet/crush
+go_ldflags="-X ${go_import_path}/internal/version.Version=${version}"
+checkdepends="git"
+short_desc="Terminal coding agent from Charm"
+maintainer="BlackScorp <cccpmik@gmail.com>"
+license="FSL-1.1-MIT"
+homepage="https://github.com/charmbracelet/crush"
+distfiles="https://github.com/charmbracelet/crush/archive/refs/tags/v${version}.tar.gz"
+checksum=077854a4c4e0dc0714a44125592b3d7adfeb4467bb1d749c9bc719af4e146aa5
+
+export CGO_ENABLED=0
+
+post_install() {
+	vlicense LICENSE.md
+
+	for shell in bash fish zsh; do
+		vtargetrun ${DESTDIR}/usr/bin/crush completion ${shell} > crush.${shell}
+		vcompletion crush.${shell} ${shell}
+	done
+	vtargetrun ${DESTDIR}/usr/bin/crush man > crush.1
+	vman crush.1
+}
