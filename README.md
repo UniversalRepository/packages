@@ -2,6 +2,7 @@
 
 # UniversalRepository Packages
 
+[![Monthly downloads](https://img.shields.io/sourceforge/dm/universalrepository?style=plastic&logo=sourceforge&color=e87b25)](https://sourceforge.net/projects/universalrepository/files/)
 [![Packages](https://img.shields.io/github/actions/workflow/status/UniversalRepository/packages/build.yml?branch=master&label=workflow&logo=github&style=plastic)](https://github.com/UniversalRepository/packages/actions/workflows/build.yml)
 [![GHCR](https://img.shields.io/badge/GHCR-builder-2496ED?style=plastic&logo=github&logoColor=white)](https://github.com/UniversalRepository/packages/pkgs/container/builder)
 [![License](https://img.shields.io/github/license/UniversalRepository/packages?style=plastic)](LICENSE)
