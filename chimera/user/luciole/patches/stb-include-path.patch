@@ -1,0 +1,45 @@
+Use Chimera's flat stb include layout.
+
+--- a/meson.build
++++ b/meson.build
+@@ -43,8 +43,8 @@
+ curl = dependency('libcurl', version: '>=7.85')
+ xml = dependency('libxml-2.0', version: '>=2.9')
+ gdk_pixbuf = dependency('gdk-pixbuf-2.0', version: '>=2.42')
+-if not cpp.has_header('stb/stb_image_resize2.h')
+-  error('system stb/stb_image_resize2.h is required')
++if not cpp.has_header('stb_image_resize2.h')
++  error('system stb_image_resize2.h is required')
+ endif
+ tomlplusplus = dependency('tomlplusplus', version: '>=3.4')
+ xkbcommon = dependency('xkbcommon')
+--- a/lib/meson.build
++++ b/lib/meson.build
+@@ -39,8 +39,8 @@
+   _noctalia_ui_gles2_dep = dependency('epoxy')
+ endif
+
+-if not _noctalia_ui_cc.has_header('stb/stb_image_resize2.h')
+-  error('noctalia-ui: stb/stb_image_resize2.h not found')
++if not _noctalia_ui_cc.has_header('stb_image_resize2.h')
++  error('noctalia-ui: stb_image_resize2.h not found')
+ endif
+
+ _noctalia_ui_system_dependencies = [
+--- a/lib/render/core/image_resize.cpp
++++ b/lib/render/core/image_resize.cpp
+@@ -4,7 +4,7 @@
+ #include <cmath>
+ #include <cstddef>
+ #include <limits>
+-#include <stb/stb_image_resize2.h>
++#include <stb_image_resize2.h>
+
+ namespace {
+
+--- a/lib/render/core/stb_image_resize_impl.cpp
++++ b/lib/render/core/stb_image_resize_impl.cpp
+@@ -1,2 +1,2 @@
+ #define STB_IMAGE_RESIZE_IMPLEMENTATION
+-#include <stb/stb_image_resize2.h>
++#include <stb_image_resize2.h>

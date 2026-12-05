@@ -1,0 +1,58 @@
+Use the C++11 shared_ptr atomic operations supported by libc++.
+
+--- a/src/operations/transfer_service.cpp
++++ b/src/operations/transfer_service.cpp
+@@ -115,7 +115,7 @@
+     std::atomic<std::size_t> completed{0}, expectedFiles{0}, filesDone{0};
+     std::atomic<std::uint64_t> expectedBytes{0};
+     std::atomic<bool> totalsKnown{false}, totalsPartial{false}, estimating{false};
+-    std::atomic<std::shared_ptr<const std::string>> currentName;
++    std::shared_ptr<const std::string> currentName;
+     // Clears every counter. History replay measures nothing, so it passes `measuring` false.
+     void reset(bool measuring) {
+       completed.store(0);
+@@ -125,7 +125,7 @@
+       totalsKnown.store(false);
+       totalsPartial.store(false);
+       estimating.store(measuring);
+-      currentName.store(nullptr);
++      std::atomic_store(&currentName, std::shared_ptr<const std::string>{});
+     }
+   };
+
+@@ -565,7 +565,7 @@
+     }
+   }
+   void noteCurrentName(Meter& meter, const std::string& name) {
+-    meter.currentName.store(std::make_shared<const std::string>(name));
++    std::atomic_store(&meter.currentName, std::make_shared<const std::string>(name));
+   }
+   // Names the source the worker is about to process.
+   void noteCurrent(Meter& meter, const luciole::Location& location) {
+@@ -732,7 +732,7 @@
+         processed[source.index] = true;
+         meter.completed.fetch_add(1);
+       }
+-      meter.currentName.store(nullptr);
++      std::atomic_store(&meter.currentName, std::shared_ptr<const std::string>{});
+     } catch (const std::exception&) {
+       meter.estimating.store(false);
+       const auto error = luciole::currentFileError();
+@@ -797,7 +797,7 @@
+       out.partial = true;
+     }
+   }
+-  if (const auto name = state.meter.currentName.load()) {
++  if (const auto name = std::atomic_load(&state.meter.currentName)) {
+     out.current = *name;
+   }
+   // Only a running job has a rate and stops at completion.
+@@ -1478,7 +1478,7 @@
+             : retry ? retryJob(*job, work, owner->meter)
+                     : runFirst(*job, work, owner->meter);
+         owner->meter.estimating.store(false);
+-        owner->meter.currentName.store(nullptr);
++        std::atomic_store(&owner->meter.currentName, std::shared_ptr<const std::string>{});
+         job->changedLinks = std::move(work.changedLinks);
+         job->mergedItems = work.mergedItems;
+         std::shared_ptr<const MoveReceipt> receipt;

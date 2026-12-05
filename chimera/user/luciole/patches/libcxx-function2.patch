@@ -1,0 +1,241 @@
+Use Function2 for move-only callbacks missing from libc++.
+
+--- a/src/fs/background_job.cpp
++++ b/src/fs/background_job.cpp
+@@ -4,10 +4,10 @@
+
+ #include <gio/gio.h>
+
+-void luciole::detail::runInThread(std::move_only_function<void()> work, std::move_only_function<void()> done) {
++void luciole::detail::runInThread(fu2::unique_function<void()> work, fu2::unique_function<void()> done) {
+   struct Request {
+-    std::move_only_function<void()> work;
+-    std::move_only_function<void()> done;
++    fu2::unique_function<void()> work;
++    fu2::unique_function<void()> done;
+   };
+   const GioPtr<GTask> task(g_task_new(
+       nullptr, nullptr,
+--- a/src/fs/background_job.h
++++ b/src/fs/background_job.h
+@@ -6,13 +6,14 @@
+
+ #include <expected>
+ #include <functional>
++#include <function2/function2.hpp>
+ #include <memory>
+ #include <optional>
+ #include <utility>
+
+ namespace luciole {
+   namespace detail {
+-    void runInThread(std::move_only_function<void()> work, std::move_only_function<void()> done);
++    void runInThread(fu2::unique_function<void()> work, fu2::unique_function<void()> done);
+   }
+
+   template <typename Reply> using JobResult = std::expected<Reply, FileError>;
+@@ -20,7 +21,7 @@
+   // Runs work on GIO's worker pool, then done on the calling thread's main context.
+   // An exception from work is delivered as its FileError (see currentFileError).
+   template <typename Reply>
+-  void runJob(std::move_only_function<Reply()> work, std::move_only_function<void(JobResult<Reply>)> done) {
++  void runJob(fu2::unique_function<Reply()> work, fu2::unique_function<void(JobResult<Reply>)> done) {
+     auto result = std::make_shared<std::optional<JobResult<Reply>>>();
+     detail::runInThread(
+         [result, work = std::move(work)] mutable {
+@@ -38,7 +39,7 @@
+   // delivers a Cancelled error.
+   template <typename Reply>
+   void runJob(
+-      CancelToken token, std::move_only_function<Reply()> work, std::move_only_function<void(JobResult<Reply>)> done
++      CancelToken token, fu2::unique_function<Reply()> work, fu2::unique_function<void(JobResult<Reply>)> done
+   ) {
+     runJob<Reply>(
+         [token = std::move(token), work = std::move(work)] mutable -> Reply {
+--- a/src/fs/directory_session.cpp
++++ b/src/fs/directory_session.cpp
+@@ -125,7 +125,7 @@
+   class LinkWorkers {
+   public:
+     // Returns false when its pass is no longer wanted. A started pass calls finished() once its worker returns.
+-    using Start = std::move_only_function<bool()>;
++    using Start = fu2::unique_function<bool()>;
+
+     static LinkWorkers& shared() {
+       static LinkWorkers workers;
+--- a/src/fs/file_query.cpp
++++ b/src/fs/file_query.cpp
+@@ -15,7 +15,7 @@
+
+ void luciole::queryEntryIdentities(
+     DirectoryEntries entries, std::vector<std::uint64_t> ids, const CancelToken& token,
+-    std::move_only_function<void(std::expected<EntryIdentities, FileError>)> done
++    fu2::unique_function<void(std::expected<EntryIdentities, FileError>)> done
+ ) {
+   runJob<EntryIdentities>(
+       token,
+@@ -134,7 +134,7 @@
+
+ void luciole::queryFileDetails(
+     const Location& location, const CancelToken& token,
+-    std::move_only_function<void(std::expected<FileDetails, FileError>)> done
++    fu2::unique_function<void(std::expected<FileDetails, FileError>)> done
+ ) {
+   runJob<FileDetails>(
+       token, [location, token] { return readFileDetails(location, token); },
+@@ -148,7 +148,7 @@
+
+ void luciole::queryFileIcon(
+     const Location& location, const CancelToken& token,
+-    std::move_only_function<void(std::expected<FileIconSource, FileError>)> done
++    fu2::unique_function<void(std::expected<FileIconSource, FileError>)> done
+ ) {
+   runJob<FileIconSource>(
+       token,
+@@ -182,7 +182,7 @@
+
+ void luciole::queryFileType(
+     const Location& location, const CancelToken& token,
+-    std::move_only_function<void(std::expected<FileType, FileError>)> done
++    fu2::unique_function<void(std::expected<FileType, FileError>)> done
+ ) {
+   if (const auto path = location.nativePath()) {
+     runJob<FileType>(
+@@ -208,7 +208,7 @@
+     );
+     return;
+   }
+-  using Done = std::move_only_function<void(std::expected<FileType, FileError>)>;
++  using Done = fu2::unique_function<void(std::expected<FileType, FileError>)>;
+   const auto file = gioFile(location);
+   g_file_query_info_async(
+       file.get(), G_FILE_ATTRIBUTE_STANDARD_TYPE, G_FILE_QUERY_INFO_NONE, G_PRIORITY_DEFAULT, gioCancellable(token),
+@@ -236,9 +236,9 @@
+
+ void luciole::queryFilesystemFacts(
+     const Location& root, const CancelToken& token,
+-    std::move_only_function<void(std::expected<FilesystemFacts, FileError>)> done
+-) {
+-  using Done = std::move_only_function<void(std::expected<FilesystemFacts, FileError>)>;
++    fu2::unique_function<void(std::expected<FilesystemFacts, FileError>)> done
++) {
++  using Done = fu2::unique_function<void(std::expected<FilesystemFacts, FileError>)>;
+   const auto file = gioFile(root);
+   g_file_query_filesystem_info_async(
+       file.get(),
+--- a/src/fs/file_query.h
++++ b/src/fs/file_query.h
+@@ -9,6 +9,7 @@
+ #include <cstdint>
+ #include <expected>
+ #include <functional>
++#include <function2/function2.hpp>
+ #include <optional>
+ #include <string>
+
+@@ -17,7 +18,7 @@
+   // Resolves only captured references and validates catalogue continuity. The source owner may be gone.
+   void queryEntryIdentities(
+       DirectoryEntries entries, std::vector<std::uint64_t> ids, const CancelToken& token,
+-      std::move_only_function<void(std::expected<EntryIdentities, FileError>)> done
++      fu2::unique_function<void(std::expected<EntryIdentities, FileError>)> done
+   );
+   struct FileDetails {
+     FileType type = FileType::Unknown;
+@@ -38,18 +39,18 @@
+   // Cancelled replies are suppressed; done runs on the initiating main context.
+   void queryFileDetails(
+       const Location& location, const CancelToken& token,
+-      std::move_only_function<void(std::expected<FileDetails, FileError>)> done
++      fu2::unique_function<void(std::expected<FileDetails, FileError>)> done
+   );
+   // The icon a listing would show for one item (special folders, MIME types, desktop entries, a local folder's custom
+   // icon), without following links. Cancelled replies are suppressed; done runs on the initiating main context.
+   void queryFileIcon(
+       const Location& location, const CancelToken& token,
+-      std::move_only_function<void(std::expected<FileIconSource, FileError>)> done
++      fu2::unique_function<void(std::expected<FileIconSource, FileError>)> done
+   );
+   // Follows symlinks. done runs on the main context unless token was cancelled first.
+   void queryFileType(
+       const Location& location, const CancelToken& token,
+-      std::move_only_function<void(std::expected<FileType, FileError>)> done
++      fu2::unique_function<void(std::expected<FileType, FileError>)> done
+   );
+   struct FilesystemFacts {
+     std::string type;
+@@ -60,7 +61,7 @@
+   // suppressed; done runs on the initiating main context.
+   void queryFilesystemFacts(
+       const Location& root, const CancelToken& token,
+-      std::move_only_function<void(std::expected<FilesystemFacts, FileError>)> done
++      fu2::unique_function<void(std::expected<FilesystemFacts, FileError>)> done
+   );
+
+   struct ChildInfo {
+--- a/src/operations/batch_rename_service.cpp
++++ b/src/operations/batch_rename_service.cpp
+@@ -640,7 +640,7 @@
+       callback();
+     }
+   }
+-  static void launch(const std::shared_ptr<State>& owner, Kind kind, std::move_only_function<Reply()> work) {
++  static void launch(const std::shared_ptr<State>& owner, Kind kind, fu2::unique_function<Reply()> work) {
+     owner->active = true;
+     runJob<Reply>(std::move(work), [owner, kind, version = owner->version](JobResult<Reply> reply) {
+       owner->active = false;
+--- a/src/operations/create_service.cpp
++++ b/src/operations/create_service.cpp
+@@ -147,7 +147,7 @@
+       callback();
+     }
+   }
+-  static void launch(const std::shared_ptr<State>& owner, std::move_only_function<Reply(const CancelToken&)> work) {
++  static void launch(const std::shared_ptr<State>& owner, fu2::unique_function<Reply(const CancelToken&)> work) {
+     owner->active = true;
+     owner->token = CancelToken{};
+     runJob<Reply>(
+--- a/src/operations/empty_trash_service.cpp
++++ b/src/operations/empty_trash_service.cpp
+@@ -211,7 +211,7 @@
+   template <typename Reply> using Done = void (*)(const std::shared_ptr<State>&, const CancelToken&, JobResult<Reply>);
+   // Runs work under the current token; done receives that same token.
+   template <typename Reply>
+-  static void launch(const std::shared_ptr<State>& owner, std::move_only_function<Reply()> work, Done<Reply> done) {
++  static void launch(const std::shared_ptr<State>& owner, fu2::unique_function<Reply()> work, Done<Reply> done) {
+     owner->active = true;
+     const auto token = owner->token;
+     runJob<Reply>(token, std::move(work), [owner, token, done](JobResult<Reply> result) {
+--- a/src/operations/permission_service.cpp
++++ b/src/operations/permission_service.cpp
+@@ -88,7 +88,7 @@
+     snapshot.itemsFailed = snapshot.applied = false;
+   }
+   static void
+-  launch(const std::shared_ptr<State>& owner, std::move_only_function<Reply(const CancelToken&)> work, bool saving) {
++  launch(const std::shared_ptr<State>& owner, fu2::unique_function<Reply(const CancelToken&)> work, bool saving) {
+     owner->active = true;
+     owner->token = CancelToken{};
+     owner->snapshot.cancelRequested = false;
+--- a/src/operations/rename_service.cpp
++++ b/src/operations/rename_service.cpp
+@@ -46,7 +46,7 @@
+       callback();
+     }
+   }
+-  static void launch(const std::shared_ptr<State>& owner, std::move_only_function<Reply(const CancelToken&)> work) {
++  static void launch(const std::shared_ptr<State>& owner, fu2::unique_function<Reply(const CancelToken&)> work) {
+     owner->active = true;
+     owner->token = CancelToken{};
+     runJob<Reply>(
+--- a/src/operations/trash_service.cpp
++++ b/src/operations/trash_service.cpp
+@@ -66,7 +66,7 @@
+       callback();
+     }
+   }
+-  static void launch(const std::shared_ptr<State>& owner, std::move_only_function<Reply(const CancelToken&)> work) {
++  static void launch(const std::shared_ptr<State>& owner, fu2::unique_function<Reply(const CancelToken&)> work) {
+     owner->active = true;
+     owner->token = CancelToken{};
+     runJob<Reply>(
