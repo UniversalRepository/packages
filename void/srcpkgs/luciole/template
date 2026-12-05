@@ -1,0 +1,34 @@
+# Template file for 'luciole'
+pkgname=luciole
+version=1.0.0
+revision=1
+build_style=meson
+configure_args="-Dtests=enabled -Dnative_optimizations=false
+ -Dbuild_revision=${version}_${revision} -Dwerror=false"
+hostmakedepends="dbus glib-devel pkg-config python3 wayland-devel"
+makedepends="wayland-devel wayland-protocols MesaLib-devel libglvnd-devel
+ libglib-devel freetype-devel fontconfig-devel cairo-devel pango-devel
+ harfbuzz-devel libxkbcommon-devel gdk-pixbuf-devel librsvg-devel libpng-devel
+ libarchive-devel liblzma-devel acl-devel tomlplusplus-devel json-c++ stb
+ libxml2-devel libcurl-devel libwebp-devel"
+depends="adwaita-icon-theme dconf dbus glib-networking gsettings-desktop-schemas
+ gvfs hicolor-icon-theme shared-mime-info"
+checkdepends="7zip dejavu-fonts-ttf ffmpeg poppler-utils webp-pixbuf-loader"
+short_desc="Native Wayland file manager using Noctalia rendering and controls"
+maintainer="Rain Xelelo <rxelelo@outlook.com>"
+license="MIT"
+homepage="https://github.com/noctalia-dev/luciole"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=024324a26a445ee009e6363c702c669dc2ea383b2148cf37000b3277ebf8a61f
+replaces="luciole-git>=0"
+
+post_install() {
+	vlicense LICENSE
+	vlicense lib/assets/fonts/tabler-icons-license.txt
+}
+
+luciole-git_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc="Luciole file manager (transitional dummy package)"
+	metapackage=yes
+}
