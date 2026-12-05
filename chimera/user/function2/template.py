@@ -15,6 +15,6 @@ options = ["!check"]
 
 def post_install(self):
     self.install_license("LICENSE.txt")
-    self.install_doc("Readme.md")
+    self.install_file("Readme.md", "usr/share/doc/function2")
     self.rm(self.destdir / "usr/LICENSE.txt")
     self.rm(self.destdir / "usr/Readme.md")
