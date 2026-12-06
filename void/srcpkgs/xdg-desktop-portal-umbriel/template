@@ -1,6 +1,6 @@
 # Template file for 'xdg-desktop-portal-umbriel'
 pkgname=xdg-desktop-portal-umbriel
-version=0.1.0.git20261126
+version=0.1.0.git20261206
 revision=1
 build_style=meson
 hostmakedepends="pkg-config dbus"
@@ -12,8 +12,8 @@ short_desc="XDG Desktop Portal for Umbriel"
 maintainer="Yoshi <yoshi@yoshiwalsh.me>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
-distfiles="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/archive/da68a4376cd69595ac2fe439ec8c773e3bed0204.tar.gz"
-checksum="818f4bcc808398485db7f7f827b2039c78003a68fa6b454beb4f3c29086748cb"
+distfiles="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/archive/62bb04560bd8a073049259c130533ac8d3126607.tar.gz"
+checksum="c71e3073ae517d766ca3edd370e6b3aa70e8ca82a19e784a2577fd71432894bc"
 
 post_install() {
 	vlicense LICENSE
