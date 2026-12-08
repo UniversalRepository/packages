@@ -1,19 +1,22 @@
 pkgname = "umbriel"
-pkgver = "0_git20260929"
+pkgver = "1.0.0"
 pkgrel = 0
-_commit = "b9301a679f2f7986ebfd266fb4bfb627ad2a9eb2"
 build_style = "meson"
 configure_args = [
     "-Djemalloc=disabled",
-    "-Dtest_ipc=disabled",
+    "-Dtests=disabled",
     "-Dtracy=disabled",
 ]
 hostmakedepends = ["meson", "pkgconf", "wayland-progs"]
 makedepends = [
     "cairo-devel",
+    "dinit-dbus-dinit",
     "lcms2-devel",
+    "libdisplay-info-devel",
     "libdrm-devel",
+    "libei-devel",
     "libinput-devel",
+    "libxcb-devel",
     "libxkbcommon-devel",
     "linux-headers",
     "mesa-devel",
@@ -26,13 +29,14 @@ makedepends = [
     "wayland-devel",
     "wayland-protocols",
     "wlroots0.20-devel",
+    "xcb-util-wm-devel",
 ]
-depends = ["dbus", "xwayland-satellite"]
+depends = ["dbus", "xwayland"]
 pkgdesc = "Wayland compositor with a custom effects renderer"
 license = "MIT"
 url = "https://github.com/noctalia-dev/umbriel"
-source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "9118123f8a6c50c75e52271055c949fbbb3535305b4f659c3c15b9a185f8a8c9"
+source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
+sha256 = "d10ef32170a990f06137e2b6854f7990cacb3416b5141367c66a8478fa274e05"
 
 
 def post_install(self):
