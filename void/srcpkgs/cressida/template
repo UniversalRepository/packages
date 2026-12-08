@@ -1,6 +1,6 @@
 # Template file for 'cressida'
 pkgname=cressida
-version=0.4.0
+version=0.5.0
 revision=1
 build_style=meson
 configure_args="-Dtests=disabled
@@ -19,7 +19,7 @@ maintainer="Haris <plavpxl@proton.me>"
 license="MIT"
 homepage="https://github.com/Ly-sec/Cressida"
 distfiles="${homepage}/releases/download/v${version}/${pkgname}-${version}.tar.xz"
-checksum=320030912cc049de8e0394a04ca2c2d70b0f6d7400963b28e3be3a5c8da609e1
+checksum=f94257154fdf7347a51e153333fcfc6bc717c4442d592ebf012293f36cfbf64f
 # unsure if works in CI
 make_check=no
 
