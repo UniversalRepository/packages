@@ -7,6 +7,10 @@ on:
     paths:
       - Containerfile
       - .github/workflows/container.yml
+      - .containerignore
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -49,11 +53,11 @@ jobs:
           docker buildx build \
             --builder "$BUILDER" \
             --file Containerfile \
+            --pull \
+            --no-cache \
             --platform linux/amd64 \
             --tag "$image:latest" \
             --tag "$image:sha-$REVISION" \
             --label "org.opencontainers.image.source=https://github.com/$REPOSITORY" \
             --label "org.opencontainers.image.revision=$REVISION" \
-            --cache-from "type=registry,ref=$image:buildcache" \
-            --cache-to "type=registry,ref=$image:buildcache,mode=max" \
             --push .
