@@ -1,20 +1,22 @@
 # Template file for 'umbriel'
 pkgname=umbriel
-version=0.1.0.git20261206
+version=1.0.0
 revision=1
 build_style=meson
-hostmakedepends="pkg-config wayland-scanner++"
-makedepends="wlroots0.20-devel wayland-devel libwaylandpp-devel wayland-protocols libxkbcommon-devel
+hostmakedepends="pkg-config wayland-devel"
+makedepends="wlroots0.20-devel wayland-devel wayland-protocols libxkbcommon-devel
 	libinput-devel eudev-libudev-devel pixman-devel libdrm-devel cairo-devel pango-devel
 	tomlplusplus-devel json-c++ libgbm-devel lcms2-devel jemalloc-devel libdisplay-info-devel libei-devel
 	libxcb-devel xcb-util-wm-devel"
-short_desc="Independent compositor with scrolling/dwindle/master/floating layouts"
+depends="dbus xorg-server-xwayland"
+short_desc="Wayland compositor with scrolling, dwindle, master and stacking layouts"
 maintainer="Yoshi <yoshi@yoshiwalsh.me>"
 license="MIT"
 homepage="https://docs.noctalia.dev/umbriel/"
-distfiles="https://github.com/noctalia-dev/umbriel/archive/22f1a026a7482a1aa040223d7264c63811e50ed0.tar.gz"
-checksum="27a4afb9940dc80945ee094993e5965911cc8e1186609a12543f25c0b62d65a8"
+distfiles="https://github.com/noctalia-dev/umbriel/archive/refs/tags/v${version}.tar.gz"
+checksum=d10ef32170a990f06137e2b6854f7990cacb3416b5141367c66a8478fa274e05
 
 post_install() {
 	vlicense LICENSE
+	vlicense umbrielfx/LICENSE LICENSE.umbrielfx
 }
