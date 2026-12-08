@@ -1,6 +1,6 @@
 # Template file for 'linux-zen'
 pkgname=linux-zen
-version=7.2.15
+version=7.3.8
 revision=1
 _tag="zen1"
 
@@ -15,7 +15,7 @@ maintainer="Haris <plavpxl@proton.me>"
 license="GPL-2.0-only"
 homepage="https://github.com/zen-kernel/zen-kernel"
 distfiles="${homepage}/archive/v${version}-${_tag}.tar.gz"
-checksum=c483021274deb5f761fb98601f1463374498564ed7870f193d660d221bd3e721
+checksum=7567ca6c83157b5a9f0a7e3eeb8e361fc662c72e9e5e64915b529e8b2c1a71be
 python_version=3
 
 nostrip=yes # handled in do_install()
