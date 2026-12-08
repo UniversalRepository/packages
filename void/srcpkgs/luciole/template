@@ -1,9 +1,9 @@
 # Template file for 'luciole'
 pkgname=luciole
-version=1.0.0
+version=1.1.0
 revision=1
 build_style=meson
-configure_args="-Dtests=enabled -Dnative_optimizations=false
+configure_args="-Dtests=disabled -Dnative_optimizations=false
  -Dbuild_revision=${version}_${revision} -Dwerror=false"
 hostmakedepends="dbus glib-devel pkg-config python3 wayland-devel"
 makedepends="wayland-devel wayland-protocols MesaLib-devel libglvnd-devel
@@ -19,7 +19,7 @@ maintainer="Rain Xelelo <rxelelo@outlook.com>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/luciole"
 distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
-checksum=024324a26a445ee009e6363c702c669dc2ea383b2148cf37000b3277ebf8a61f
+checksum=cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb
 replaces="luciole-git>=0"
 
 post_install() {
