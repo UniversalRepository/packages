@@ -1,5 +1,3 @@
-Use Function2 for move-only callbacks missing from libc++.
-
 --- a/src/fs/background_job.cpp
 +++ b/src/fs/background_job.cpp
 @@ -4,10 +4,10 @@
@@ -115,10 +113,9 @@ Use Function2 for move-only callbacks missing from libc++.
  void luciole::queryFilesystemFacts(
      const Location& root, const CancelToken& token,
 -    std::move_only_function<void(std::expected<FilesystemFacts, FileError>)> done
--) {
--  using Done = std::move_only_function<void(std::expected<FilesystemFacts, FileError>)>;
 +    fu2::unique_function<void(std::expected<FilesystemFacts, FileError>)> done
-+) {
+ ) {
+-  using Done = std::move_only_function<void(std::expected<FilesystemFacts, FileError>)>;
 +  using Done = fu2::unique_function<void(std::expected<FilesystemFacts, FileError>)>;
    const auto file = gioFile(root);
    g_file_query_filesystem_info_async(
@@ -186,7 +183,7 @@ Use Function2 for move-only callbacks missing from libc++.
        owner->active = false;
 --- a/src/operations/create_service.cpp
 +++ b/src/operations/create_service.cpp
-@@ -147,7 +147,7 @@
+@@ -145,7 +145,7 @@
        callback();
      }
    }
@@ -197,7 +194,7 @@ Use Function2 for move-only callbacks missing from libc++.
      runJob<Reply>(
 --- a/src/operations/empty_trash_service.cpp
 +++ b/src/operations/empty_trash_service.cpp
-@@ -211,7 +211,7 @@
+@@ -221,7 +221,7 @@
    template <typename Reply> using Done = void (*)(const std::shared_ptr<State>&, const CancelToken&, JobResult<Reply>);
    // Runs work under the current token; done receives that same token.
    template <typename Reply>
@@ -230,7 +227,7 @@ Use Function2 for move-only callbacks missing from libc++.
      runJob<Reply>(
 --- a/src/operations/trash_service.cpp
 +++ b/src/operations/trash_service.cpp
-@@ -66,7 +66,7 @@
+@@ -101,7 +101,7 @@
        callback();
      }
    }

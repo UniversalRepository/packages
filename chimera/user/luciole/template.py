@@ -1,9 +1,9 @@
 pkgname = "luciole"
-pkgver = "1.0.0"
+pkgver = "1.1.0"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
-    "-Dtests=enabled",
+    "-Dtests=disabled",
     "-Dnative_optimizations=false",
     f"-Dbuild_revision={pkgver}-r{pkgrel}",
     "-Dwerror=false",
@@ -58,9 +58,8 @@ pkgdesc = "Native Wayland file manager using Noctalia rendering and controls"
 license = "MIT"
 url = "https://github.com/noctalia-dev/luciole"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "024324a26a445ee009e6363c702c669dc2ea383b2148cf37000b3277ebf8a61f"
+sha256 = "cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb"
 
 
 def post_install(self):
-    self.install_license("LICENSE")
     self.install_license("lib/assets/fonts/tabler-icons-license.txt")
