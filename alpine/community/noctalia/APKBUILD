@@ -1,11 +1,11 @@
 # aports Contributor: Alex Ungur <alexaandru@gmail.com>
 maintainer="Haris <plavpxl@proton.me>"
 pkgname=noctalia
-pkgver=5.6.0
+pkgver=5.7.0
 pkgrel=0
 _variant=elogind # Supported variants: basu, elogind
 pkgdesc="Lightweight Wayland shell built directly on Wayland and OpenGL ES"
-url="https://github.com/noctalia-dev/noctalia-shell"
+url="https://github.com/noctalia-dev/noctalia"
 # armv7: error: use of undeclared identifier 'vld1q_f16|vcvt_f16_f32|vst1q_f16|etc.'
 arch="all !armv7"
 license="MIT"
@@ -77,5 +77,5 @@ package() {
 	install -Dm644 README.txt -t "$pkgdir"/usr/share/doc/"$pkgname"
 }
 sha512sums="
-cab7ff826ff66a311bf544d9882af57b077c367ec017a1a1f2bc585ad8c2e23748fde9d9ec496033effdb7c4d080c873297deb62685ab42df69d044f5f190db5  noctalia-5.6.0.tar.gz
+80e03b558394e97c8745d33a79cd109738ed20c7b173a926de43b0423c0d99d0adbb29d544f9f8784bd8a2ba407258eb74d4f8b4301ba8757e646dbcb4ac1bff  noctalia-5.7.0.tar.gz
 "
