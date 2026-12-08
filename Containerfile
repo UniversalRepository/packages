@@ -16,6 +16,10 @@ packages=(
     apk-tools debootstrap
 )
 dnf -y install --setopt=install_weak_deps=False "${packages[@]}"
+rpm --import https://raw.githubusercontent.com/terrapkg/packages/f45/anda/terra/gpg-keys/RPM-GPG-KEY-terra45
+dnf -y --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' --setopt=terra.gpgcheck=1 --setopt=terra.includepkgs=terra-release,terra-gpg-keys install --setopt=install_weak_deps=False terra-release terra-gpg-keys
+dnf config-manager setopt terra.includepkgs=terra-release,terra-gpg-keys,xbps,xbps-libs
+dnf -y install --setopt=install_weak_deps=False xbps
 update-ca-trust extract
 test -s /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
 mkdir -p /etc/ssl/certs
@@ -26,20 +30,6 @@ dnf clean all
 rm -rf /var/cache/dnf /var/cache/libdnf5
 BASE_TOOLS
 
-ARG XBPS_URL=https://repo-default.voidlinux.org/static/xbps-static-static-0.60.4_1.x86_64-musl.tar.xz
-ARG XBPS_SHA256=603b3c55e9cabd5af79b461b929b14e1556a443c97b5714d188681c2172d9e28
-
-RUN <<'STATIC_XBPS'
-test "$(uname -m)" = x86_64
-mkdir -p /opt/xbps
-curl --fail --location --retry 3 --proto '=https' "$XBPS_URL" --output /tmp/xbps.tar.xz
-printf '%s  /tmp/xbps.tar.xz\n' "$XBPS_SHA256" | sha256sum --check --strict -
-tar --extract --xz --no-same-owner --file /tmp/xbps.tar.xz --directory /opt/xbps
-chmod 0755 /opt/xbps
-rm /tmp/xbps.tar.xz
-STATIC_XBPS
-
-ENV PATH="/opt/xbps/usr/bin:${PATH}"
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 ENV SSL_CA_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 ENV XBPS_ARCH=x86_64 XBPS_TARGET_ARCH=x86_64

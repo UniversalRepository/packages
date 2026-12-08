@@ -109,9 +109,10 @@ jobs:
               checkdir=$(mktemp -d)
               trap 'rm -rf "$checkdir"' EXIT
               mkdir -p "$checkdir"/{proc,sys,dev}
-              install -m 755 "$(command -v xbps-uhelper)" "$checkdir/xbps-uhelper"
+              install -m 755 /usr/bin/true "$checkdir/true"
+              ldd /usr/bin/true | awk '/=> \// {print $3} /^[[:space:]]*\// {print $1}' | xargs -r cp -L --parents --target-directory="$checkdir"
               chown builder:builder "$checkdir"
-              runuser -u builder -- xbps-uchroot "$checkdir" /xbps-uhelper -V
+              runuser -u builder -- xbps-uchroot "$checkdir" /true
               ;;
             arch)
               runuser -u builder -- sudo -n unshare --mount --propagation private /bin/true
