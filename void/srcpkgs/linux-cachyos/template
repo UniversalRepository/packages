@@ -1,0 +1,93 @@
+# Template file for 'linux-cachyos'
+#
+# Automatically generated in https://github.com/UniversalRepository/kernels
+# Please avoid editing manually
+#
+pkgname=linux-cachyos
+version=7.3.8+cachyos1
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+hostmakedepends="tar zstd"
+short_desc="Linux CachyOS kernel"
+maintainer="URepo <orphaned@universalrepo.pages.dev>"
+license="GPL-2.0-only"
+homepage="https://github.com/CachyOS/linux-cachyos"
+_release="kernels-48549853362-1"
+_build=1
+_url="https://github.com/UniversalRepository/kernels/releases/download/${_release}"
+_cpus="generic v2 v3 v4 znver4 znver5"
+for _cpu in ${_cpus}; do
+	distfiles+=" ${_url}/ukern-void-cachyos-${_cpu}-glibc-${version}_${_build}.tar.zst"
+	_suffix="-${_cpu}"
+	[ "${_cpu}" != generic ] || _suffix=
+	subpackages+=" linux-cachyos${_suffix}-headers"
+	if [ "${_cpu}" != generic ]; then
+		subpackages+=" linux-cachyos-${_cpu}"
+	fi
+done
+checksum="
+ 3b54914127458ebe1b6bb700192b70fa301f68f7cc14f6e0328151024590404b
+ 2308337cf8277251c54cfb17e8ca3bf5288c3953c73cad54fa47f6e90722373f
+ 36c87865487ad7de94b3eeb6576d4c92f5643f8921794506504b49361a74fca4
+ 00d36db80b0318b645e7bfe1359f2e03399b5ca98bc6f7d966478a8e5791dce6
+ b0aabd16a6eeef15250f926bda12002eff86d3ce90a0be48bc7ef6ea3f1af700
+ cf40de5569c3fb945dbaa73495883a851e6ff666791ebe3e6892a4ce83e54c05"
+nodebug=yes
+
+_kernel_metadata() {
+	_kernver="${version%%+*}-ukern-void-$1_${_build}"
+	preserve=yes
+	nostrip=yes
+	noverifyrdeps=yes
+	noshlibprovides=yes
+	depends="kmod"
+	triggers="kernel-hooks"
+	kernel_hooks_version="${_kernver}"
+	unset mutable_files
+	for _file in builtin.bin builtin.alias.bin softdep dep dep.bin symbols symbols.bin alias alias.bin devname; do
+		mutable_files+=" /usr/lib/modules/${_kernver}/modules.${_file}"
+	done
+}
+
+_kernel_metadata generic
+
+do_install() {
+	vcopy boot .
+	vcopy usr .
+}
+
+_cachyos_kernel() {
+	_kernel_metadata "$1"
+	short_desc+=" ($1)"
+	pkg_install() {
+		vmove "boot/*-${_kernver}"
+		vmove "usr/lib/modules/${_kernver}"
+	}
+}
+
+_cachyos_headers() {
+	_kernver="${version%%+*}-ukern-void-$1_${_build}"
+	preserve=yes
+	nostrip=yes
+	noverifyrdeps=yes
+	noshlibprovides=yes
+	short_desc+=" - source headers ($1)"
+	depends="clang23 lld23 llvm23"
+	pkg_install() {
+		vmove "usr/src/kernel-headers-${_kernver}"
+		vmove "usr/lib/modules/${_kernver}/build"
+	}
+}
+
+linux-cachyos-headers_package() { _cachyos_headers generic; }
+linux-cachyos-v2-headers_package() { _cachyos_headers v2; }
+linux-cachyos-v2_package() { _cachyos_kernel v2; }
+linux-cachyos-v3-headers_package() { _cachyos_headers v3; }
+linux-cachyos-v3_package() { _cachyos_kernel v3; }
+linux-cachyos-v4-headers_package() { _cachyos_headers v4; }
+linux-cachyos-v4_package() { _cachyos_kernel v4; }
+linux-cachyos-znver4-headers_package() { _cachyos_headers znver4; }
+linux-cachyos-znver4_package() { _cachyos_kernel znver4; }
+linux-cachyos-znver5-headers_package() { _cachyos_headers znver5; }
+linux-cachyos-znver5_package() { _cachyos_kernel znver5; }
