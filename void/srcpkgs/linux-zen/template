@@ -5,7 +5,7 @@
 #
 pkgname=linux-zen
 version=7.3.8+zen1
-revision=1
+revision=2
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="tar zstd"
@@ -14,16 +14,18 @@ short_desc="Linux ZEN kernel and modules"
 maintainer="URepo <orphaned@universalrepo.pages.dev>"
 license="GPL-2.0-only"
 homepage="https://github.com/zen-kernel/zen-kernel"
-_release="kernels-48549853362-1"
-_build=1
+_release="kernels-48631214266-1"
+_build=2
 distfiles="https://github.com/UniversalRepository/kernels/releases/download/${_release}/ukern-void-zen-generic-glibc-${version}_${_build}.tar.zst"
-checksum=6e496686c7a0b2a7aff81bc2bed07411e33eccba1050a7130990d390f697de44
+checksum="
+ fbcf7416af17d759b72b28dbde555d3876108340b5ea6835c8711cb039e04519
+"
 nostrip=yes
 nodebug=yes
 noverifyrdeps=yes
 noshlibprovides=yes
 preserve=yes
-_kernver="${version/+/-}-ukern-void-generic_${_build}"
+_kernver="${version/+/-}_${_build}"
 triggers="kernel-hooks"
 kernel_hooks_version="${_kernver}"
 mutable_files="
