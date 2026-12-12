@@ -1,5 +1,5 @@
 pkgname = "tlottie"
-pkgver = "1.0.6"
+pkgver = "1.0.7"
 pkgrel = 0
 build_style = "cargo"
 make_env = {"CARGO_PROFILE_RELEASE_LTO": "false"}
@@ -22,7 +22,7 @@ pkgdesc = "Lottie animation renderer with a static C API"
 license = "MIT"
 url = "https://github.com/dkaraush/tlottie"
 source = f"{url}/archive/v{pkgver}.tar.gz"
-sha256 = "a85dd1a8f62ca85248af380d5eee6f32e84b29c45134615b23355207ccb90359"
+sha256 = "69e440672251a25bf92e7bd0cd4c90fb5bbf338f8dd36e17d4e022609086d936"
 options = ["!lto"]
 
 
