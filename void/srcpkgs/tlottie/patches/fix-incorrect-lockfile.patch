@@ -1,0 +1,9 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -43,5 +43,5 @@
+ [[package]]
+ name = "tlottie"
+-version = "1.0.6"
++version = "1.0.7"
+ dependencies = [
+  "dlmalloc",
