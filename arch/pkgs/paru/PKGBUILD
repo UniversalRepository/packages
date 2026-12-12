@@ -1,7 +1,7 @@
 # AUR Maintainer: Morgan <morganamilo@archlinux.org>
 # URepo Maintainer: Haris <plavpxl@proton.me>
 pkgname=paru
-pkgver=2.1.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc='Feature packed AUR helper'
 url='https://github.com/morganamilo/paru'
@@ -12,7 +12,7 @@ license=('GPL-3.0-or-later')
 makedepends=('cargo')
 depends=('git' 'pacman' 'libalpm.so>=14')
 optdepends=('bat: colored pkgbuild printing' 'devtools: build in chroot and downloading pkgbuilds')
-sha256sums=('eea4dbb524db765d5316f540f9ee670c0bf81aae4827b5417eebb4c9b5651727')
+sha256sums=('caa4a3ff8702e65a3c8124bfb153e7ea6c29f9a888e7a6381db1b341e78b819b')
 
 prepare() {
   cd "$pkgname-$pkgver"
