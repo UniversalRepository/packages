@@ -52,12 +52,14 @@
          [token = std::move(token), work = std::move(work)] mutable -> Reply {
 --- a/src/fs/directory_session.cpp
 +++ b/src/fs/directory_session.cpp
-@@ -125,7 +125,7 @@
+@@ -404,8 +404,8 @@
    class LinkWorkers {
    public:
      // Returns false when its pass is no longer wanted. A started pass calls finished() once its worker returns.
 -    using Start = std::move_only_function<bool()>;
+-    using Drop = std::move_only_function<void()>;
 +    using Start = fu2::unique_function<bool()>;
++    using Drop = fu2::unique_function<void()>;
 
      static LinkWorkers& shared() {
        static LinkWorkers workers;
@@ -205,7 +207,7 @@
      runJob<Reply>(token, std::move(work), [owner, token, done](JobResult<Reply> result) {
 --- a/src/operations/permission_service.cpp
 +++ b/src/operations/permission_service.cpp
-@@ -88,7 +88,7 @@
+@@ -89,7 +89,7 @@
      snapshot.itemsFailed = snapshot.applied = false;
    }
    static void
