@@ -1,7 +1,7 @@
 # aports Contributor: Alex Ungur <alexaandru@gmail.com>
 maintainer="Haris <plavpxl@proton.me>"
 pkgname=noctalia
-pkgver=5.7.0
+pkgver=5.8.0
 pkgrel=0
 _variant=elogind # Supported variants: basu, elogind
 pkgdesc="Lightweight Wayland shell built directly on Wayland and OpenGL ES"
@@ -77,5 +77,5 @@ package() {
 	install -Dm644 README.txt -t "$pkgdir"/usr/share/doc/"$pkgname"
 }
 sha512sums="
-80e03b558394e97c8745d33a79cd109738ed20c7b173a926de43b0423c0d99d0adbb29d544f9f8784bd8a2ba407258eb74d4f8b4301ba8757e646dbcb4ac1bff  noctalia-5.7.0.tar.gz
+66c9877add1654f61e5d1631cc1dce8ed248be23dcc12cebe7639b5f85fd8edfbe3b538ef49f9f578436682cf5cc387c55fa1a2746c29feb0a30b4ea69469588  noctalia-5.8.0.tar.gz
 "
