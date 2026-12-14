@@ -1,5 +1,5 @@
 pkgname = "xdg-desktop-portal-umbriel"
-pkgver = "1.0.0"
+pkgver = "1.1.0"
 pkgrel = 0
 build_style = "meson"
 configure_args = ["-Dpicker=true"]
@@ -29,7 +29,7 @@ pkgdesc = "XDG desktop portal backend for Umbriel"
 license = "MIT"
 url = "https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "c0ed592a943da0d97f7f018dccb167138bcfcc277a28fac5f499cb48721c8877"
+sha256 = "931feba6639a48db81dead93861be5c0213dc373b9de1a27537c5f8c3338471e"
 
 
 def post_install(self):
