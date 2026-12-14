@@ -1,8 +1,9 @@
 pkgname = "umbriel"
-pkgver = "1.0.0"
+pkgver = "1.1.0"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
+    "-Dinit=dinit",
     "-Djemalloc=disabled",
     "-Dtests=disabled",
     "-Dtracy=disabled",
@@ -36,10 +37,9 @@ pkgdesc = "Wayland compositor with a custom effects renderer"
 license = "MIT"
 url = "https://github.com/noctalia-dev/umbriel"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "d10ef32170a990f06137e2b6854f7990cacb3416b5141367c66a8478fa274e05"
+sha256 = "b1032404060f4c0d5e783ac0bf3acde70e0f49a2f67c85c3b998cdbad230d13c"
 
 
 def post_install(self):
     self.install_license("LICENSE")
     self.install_license("umbrielfx/LICENSE", name="LICENSE.umbrielfx")
-    self.rm(self.destdir / "usr/lib/systemd", recursive=True)
