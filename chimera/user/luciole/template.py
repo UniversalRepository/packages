@@ -1,5 +1,5 @@
 pkgname = "luciole"
-pkgver = "1.1.0"
+pkgver = "1.2.0"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -58,7 +58,7 @@ pkgdesc = "Native Wayland file manager using Noctalia rendering and controls"
 license = "MIT"
 url = "https://github.com/noctalia-dev/luciole"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb"
+sha256 = "129c5b0073b920964cb254d49a4f365b8891a1c38d558cb1e902275323160e08"
 
 
 def post_install(self):
