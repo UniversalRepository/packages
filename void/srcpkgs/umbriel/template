@@ -1,8 +1,9 @@
 # Template file for 'umbriel'
 pkgname=umbriel
-version=1.0.0
+version=1.1.0
 revision=1
 build_style=meson
+configure_args="-Dinit=none"
 hostmakedepends="pkg-config wayland-devel"
 makedepends="wlroots0.20-devel wayland-devel wayland-protocols libxkbcommon-devel
 	libinput-devel eudev-libudev-devel pixman-devel libdrm-devel cairo-devel pango-devel
@@ -14,7 +15,7 @@ maintainer="Yoshi <yoshi@yoshiwalsh.me>"
 license="MIT"
 homepage="https://docs.noctalia.dev/umbriel/"
 distfiles="https://github.com/noctalia-dev/umbriel/archive/refs/tags/v${version}.tar.gz"
-checksum=d10ef32170a990f06137e2b6854f7990cacb3416b5141367c66a8478fa274e05
+checksum=b1032404060f4c0d5e783ac0bf3acde70e0f49a2f67c85c3b998cdbad230d13c
 
 post_install() {
 	vlicense LICENSE
