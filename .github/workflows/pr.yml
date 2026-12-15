@@ -31,6 +31,7 @@ jobs:
             arch: x86_64
             repo: builddir/arch/x86_64
           - distro: chimera
+            runner: ubuntu-24.04
             arch: x86_64
             repo: builddir/chimera/packages
           - distro: alpine
