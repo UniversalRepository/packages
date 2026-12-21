@@ -4,7 +4,7 @@
 # Please avoid editing manually
 #
 pkgname=linux-cachyos
-version=7.3.9+cachyos1
+version=7.3.10+cachyos1
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -13,7 +13,7 @@ short_desc="Linux CachyOS kernel"
 maintainer="URepo <orphaned@universalrepo.pages.dev>"
 license="GPL-2.0-only"
 homepage="https://github.com/CachyOS/linux-cachyos"
-_release="kernels-49626193028-1"
+_release="kernels-50738112610-1"
 _build=1
 _url="https://github.com/UniversalRepository/kernels/releases/download/${_release}"
 _cpus="generic v2 v3 v4 znver4 znver5"
@@ -27,12 +27,12 @@ for _cpu in ${_cpus}; do
 	fi
 done
 checksum="
- 187cf45bb0729ba505b39d66b8d873ffea965eaa80313ec602476fc5effbb3e0
- 899cd97b43ec45a65812552296a5bf9b3995a4422c19a059f4cd04b3a34ec2ed
- 7dc0840fc98a352b1d13ea8b6d08401cd502be0fc7898eb2e42a025959dd6f9e
- b30a9a274cafd2e765c1a41a2bcd1b38aa39b61c6390368df97d8cd7894dd703
- 506b066c91efbac890b6be283472865298bf235fa0ce3a212acb16e6e47ccd16
- 0889cf2233f6cdf3932797f8356b3af271fe99cfe21536d6a688bcdb7ef01d05
+ 62015f4270740a6930a331cec935af76e77cc051cc490afff16f6290be0a62a8
+ 17991ff6e19dc174ad00be01d0ed5f643e694418c5ca4a0f858748a5a99c5dc0
+ 2a77d7341e0f5ebacc0a9aec92aed17beeb5082bff69016ea11bb56e977a9e86
+ de3936ee6bb15147b0c54ee34ee358d01a1698a05371c83dfb57a7b1cd9106cc
+ 0a6b8b6f0fdab3a23923680307de285e0ed94e11036618c77365afdb1322a814
+ 41aa971c6a771b8bdc319f2761cce9a0c24ecaa4e32756a12fd3329b412b1223
 "
 nodebug=yes
 
