@@ -105,7 +105,7 @@ void_sign() {
             arch=${index##*/}
             XBPS_TARGET_ARCH=${arch%-repodata} xbps-rindex -cC "$repo"
         done
-        xbps-rindex --force -a "$@"
+        xbps-rindex -a "$@"
         for pkg in "$@"; do
             if [ -e "$pkg.sig2" ]; then
                 xbps-rindex --force --privkey "$key" --sign-pkg "$pkg"
