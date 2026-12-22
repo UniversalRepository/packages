@@ -4,7 +4,7 @@ diff --git a/common/shlibs b/common/shlibs
 @@ -3241,6 +3241,10 @@ libsquirrel.so.0 squirrel-libs-3.1_1
  libsqstdlib.so.0 squirrel-libs-3.1_1
  libexecinfo.so.1 libexecinfo-1.1_1
- libkpmcore.so.13 kpmcore-25.08.1_1
+ libkpmcore.so.14 kpmcore-26.12.0_1
 +libcalamares.so.3.4 calamares-3.4.3_1
 +libcalamaresui.so.3.4 calamares-3.4.3_1
 +libcressida-log.so cressida-0.4.0_1
