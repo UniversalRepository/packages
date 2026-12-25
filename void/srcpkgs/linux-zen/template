@@ -4,7 +4,7 @@
 # Please avoid editing manually
 #
 pkgname=linux-zen
-version=7.3.10+zen1
+version=7.3.11+zen1
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -14,11 +14,11 @@ short_desc="Linux ZEN kernel and modules"
 maintainer="URepo <orphaned@universalrepo.pages.dev>"
 license="GPL-2.0-only"
 homepage="https://github.com/zen-kernel/zen-kernel"
-_release="kernels-50738112610-1"
+_release="kernels-51737916642-1"
 _build=1
 distfiles="https://github.com/UniversalRepository/kernels/releases/download/${_release}/ukern-void-zen-generic-glibc-${version}_${_build}.tar.zst"
 checksum="
- 009e8eaf8fd081c8debb392462e527b817c8184ea4ca791e5410e5dd3379b04c
+ 99eeca972668b3fc8083518cc3dbddab0f9386751b500e0000ad9f2ed98c11bc
 "
 nostrip=yes
 nodebug=yes
